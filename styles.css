@@ -1,0 +1,499 @@
+@font-face {
+  font-family: "Pen 2";
+  src: url("fonts/pen-2.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Thin Pencil Handwriting";
+  src: url("fonts/thin-pencil-handwriting.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Penny Lane Corroded";
+  src: url("fonts/PennyLaneCorrodedBold.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f4eee1;
+  --ink: #27221d;
+  --muted: #5c5045;
+  --yellow: #f6dd86;
+  --stamp: "Penny Lane Corroded", cursive;
+  --hand: "Pen 2", "Segoe Print", "Comic Sans MS", cursive;
+  --pencil: "Thin Pencil Handwriting", "Segoe Print", cursive;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 34px 24px 28px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: var(--hand);
+  color: var(--ink);
+  position: relative;
+  background: var(--paper);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: var(--paper) url("white-paper-texture.jpg") center / cover no-repeat;
+  background-blend-mode: multiply;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: url("white-paper-texture.jpg") center / cover no-repeat;
+  mix-blend-mode: overlay;
+  opacity: 0.45;
+}
+
+::selection {
+  background: var(--yellow);
+}
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 392px;
+  text-align: center;
+  mix-blend-mode: multiply;
+  opacity: 0.96;
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero {
+  display: grid;
+  place-items: center;
+  width: 174px;
+  height: 166px;
+  color: inherit;
+  text-decoration: none;
+  border: 2.5px solid var(--ink);
+  border-radius: 49% 51% 48% 52% / 52% 47% 53% 48%;
+  transform: rotate(-2.5deg);
+  transition: transform 0.25s ease;
+}
+
+.hero img {
+  display: block;
+  width: auto;
+  height: 142px;
+  margin-top: -2px;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.hero:is(:hover, :focus-visible) {
+  transform: rotate(0.5deg) scale(1.02);
+}
+
+.hero:focus-visible {
+  outline: 2px dashed var(--ink);
+  outline-offset: 5px;
+}
+
+h1 {
+  margin: 12px 0 0;
+  font-family: var(--stamp);
+  font-size: clamp(54px, 14vw, 68px);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  transform: rotate(-1.5deg);
+}
+
+.underline {
+  width: 196px;
+  height: 15px;
+  margin: 2px auto 0;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.underline .light {
+  stroke-width: 1.4;
+  opacity: 0.45;
+}
+
+/* links */
+
+.links {
+  display: flex;
+  flex-direction: column;
+  margin-top: 28px;
+  text-align: left;
+}
+
+.link,
+.contact summary {
+  position: relative;
+  display: grid;
+  grid-template-columns: 26px 1fr 26px;
+  align-items: center;
+  column-gap: 14px;
+  min-height: 59px;
+  padding: 7px 4px 9px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.contact summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.contact summary::-webkit-details-marker {
+  display: none;
+}
+
+.link::after,
+.contact summary::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 1px;
+  height: 5px;
+  border-bottom: 1.5px solid rgba(39, 34, 29, 0.42);
+  border-radius: 50%;
+  transform: rotate(-0.35deg);
+}
+
+.link:nth-child(even)::after,
+.contact summary::after {
+  transform: rotate(0.35deg);
+}
+
+.link > span,
+.contact summary > span {
+  position: relative;
+  z-index: 0;
+  justify-self: start;
+  padding: 2px 7px 0 0;
+  font-family: var(--hand);
+  font-size: 31px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.link > span::before,
+.contact summary > span::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  height: 14px;
+  background: var(--yellow);
+  border-radius: 5px 10px 4px 8px;
+  transform: scaleX(0) rotate(-1deg);
+  transform-origin: left center;
+  transition: transform 0.2s ease;
+}
+
+.link:is(:hover, :focus-visible) > span::before,
+.contact summary:is(:hover, :focus-visible) > span::before,
+.contact[open] summary > span::before {
+  transform: scaleX(1) rotate(-1deg);
+}
+
+.link:focus-visible,
+.contact summary:focus-visible {
+  outline: 2px dashed var(--ink);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.link:active,
+.contact summary:active {
+  transform: translateY(1px);
+}
+
+.ico {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.go {
+  justify-self: end;
+  width: 26px;
+  height: 22px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.62;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.link:is(:hover, :focus-visible) .go {
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+.contact {
+  position: relative;
+}
+
+.caret {
+  justify-self: end;
+  width: 22px;
+  height: 16px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.62;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.contact summary:is(:hover, :focus-visible) .caret {
+  opacity: 1;
+}
+
+.contact[open] summary .caret {
+  opacity: 1;
+  transform: rotate(180deg);
+}
+
+.contact-menu {
+  position: absolute;
+  top: 100%;
+  left: 28px;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  padding: 6px 0 4px 12px;
+  border-left: 1.5px solid rgba(39, 34, 29, 0.4);
+  border-radius: 0 0 0 10px / 0 0 0 14px;
+  transform-origin: top left;
+  animation: contact-in 0.18s ease-out;
+}
+
+.contact-menu a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 4px 2px 5px 0;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--hand);
+  font-size: clamp(14px, 4.2vw, 18px);
+  line-height: 1.1;
+}
+
+.contact-menu .ico {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.2;
+}
+
+.contact-menu span {
+  position: relative;
+  z-index: 0;
+  padding: 2px 4px 2px 0;
+}
+
+.contact-menu span::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: 0;
+  bottom: 1px;
+  z-index: -1;
+  height: 8px;
+  background: var(--yellow);
+  border-radius: 3px 7px 2px 6px;
+  transform: scaleX(0) rotate(-1deg);
+  transform-origin: left center;
+  transition: transform 0.2s ease;
+}
+
+.contact-menu a:is(:hover, :focus-visible) span::before {
+  transform: scaleX(1) rotate(-1deg);
+}
+
+.contact-menu a:focus-visible {
+  outline: 2px dashed var(--ink);
+  outline-offset: 2px;
+  border-radius: 5px;
+}
+
+@keyframes contact-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 420px) {
+  body {
+    padding: 28px 20px 24px;
+  }
+
+  .page {
+    max-width: 360px;
+  }
+
+  .hero {
+    width: 154px;
+    height: 148px;
+  }
+
+  .hero img {
+    height: 126px;
+  }
+
+  h1 {
+    margin-top: 10px;
+    font-size: clamp(52px, 16vw, 64px);
+  }
+
+  .underline {
+    width: 176px;
+    height: 14px;
+  }
+
+  .links {
+    margin-top: 24px;
+  }
+
+  .link,
+  .contact summary {
+    grid-template-columns: 24px 1fr 24px;
+    column-gap: 12px;
+    min-height: 56px;
+    padding: 6px 2px 8px;
+  }
+
+  .link > span,
+  .contact summary > span {
+    padding-right: 4px;
+    font-size: 28px;
+  }
+
+  .link > span::before,
+  .contact summary > span::before {
+    left: -4px;
+    height: 12px;
+  }
+
+  .ico {
+    width: 22px;
+    height: 22px;
+  }
+
+  .go {
+    width: 24px;
+    height: 20px;
+  }
+
+  .caret {
+    width: 20px;
+    height: 14px;
+  }
+
+  .contact-menu {
+    left: 22px;
+    padding-left: 8px;
+  }
+
+  .contact-menu a {
+    gap: 7px;
+    min-height: 36px;
+  }
+
+  .contact-menu .ico {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (max-width: 350px) {
+  .link > span,
+  .contact summary > span {
+    font-size: 26px;
+  }
+
+  .contact-menu {
+    left: 8px;
+    padding-left: 6px;
+  }
+
+  .contact-menu a {
+    gap: 5px;
+  }
+
+  .contact-menu .ico {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
